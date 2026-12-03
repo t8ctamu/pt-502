@@ -9,6 +9,7 @@ PT-502 lets a student organization manage its members, events, and point require
 - [Features](#features)
 - [Usage](#usage)
 - [Requirements and Dependencies](#requirements-and-dependencies)
+- [External Dependencies and Third-Party Libraries](#external-dependencies-and-third-party-libraries)
 - [Environment Variables and Required Files](#environment-variables-and-required-files)
 - [Configuration Ownership](#configuration-ownership)
 - [Installation and Setup](#installation-and-setup)
@@ -49,6 +50,14 @@ Once the app is running, sign in and choose **Help** in the navigation. Members 
 
 Current checked-in versions: Ruby **3.4.6** (`.ruby-version`), Rails **8.1.3.1**, Puma **8.0.2**, and RSpec Rails **8.0.4** (`Gemfile.lock`). CI uses PostgreSQL **17**, Node.js **22**, and Ubuntu **24.04**. These CI versions do not establish the customer's installed database or hosting versions; the hosting owner should record those in the turnover inventory. Google sign-in uses Devise and OmniAuth; spreadsheet imports use Roo. See [Gemfile.lock](Gemfile.lock) for the full dependency list.
   
+## External Dependencies and Third-Party Libraries
+
+External dependencies and third-party libraries, including AI libraries, are listed below.
+
+- **External services:** Heroku (hosting and Heroku Postgres), Google OAuth (sign-in), the Nominatim geocoder, and GitHub Actions (CI).
+- **Third-party libraries:** Rails, Puma, Devise, OmniAuth, Roo, RSpec, RuboCop, and Brakeman. See [Gemfile.lock](Gemfile.lock) for the full list.
+- **AI libraries:** None. We used no AI libraries.
+
 ## Environment Variables and Required Files
  
 Variable names only. Never commit real values.
@@ -110,6 +119,7 @@ Before installing, open [the system guide](docs/system-guide.html) in a browser.
 Use Ruby from `.ruby-version` and PostgreSQL. After local setup:
  
 ```sh
+bundle exec rails db:prepare
 RAILS_ENV=test bundle exec rails db:prepare
 bundle exec rspec spec/
 bundle exec rubocop
@@ -155,6 +165,16 @@ Screenshots contain fictional training data.
 ## Contact
  
 Luke Chambers: [lukechambers0217@gmail.com](mailto:lukechambers0217@gmail.com)
+
+**Team contacts**
+
+| Name | Email | Phone |
+|---|---|---|
+| Luke Chambers | [lukechambers0217@tamu.edu](mailto:lukechambers0217@tamu.edu) | 469-430-4377 |
+| Fernando Munoz Garza | [joji@tamu.edu](mailto:joji@tamu.edu) | 979-329-1684 |
+| Richard Ngo | [richard.ngo-2006@tamu.edu](mailto:richard.ngo-2006@tamu.edu) | 832-310-5357 |
+| Tayte Choudhury | [t8c@tamu.edu](mailto:t8c@tamu.edu) | 832-800-1035 |
+| Brendan Larson | [balarson@tamu.edu](mailto:balarson@tamu.edu) | 346-253-9022 |
  
 ## Credits and Acknowledgements
  
@@ -164,4 +184,3 @@ Luke Chambers: [lukechambers0217@gmail.com](mailto:lukechambers0217@gmail.com)
 - Instruction: Pauline Wade
 - Organization: Texas A&M CSCE 431
 - **AI use:**: AI tools were used to generate parts of the code, which our team reviewed before using it; they helped us a great deal, but all of the application logic and design decisions came from team.
- 
